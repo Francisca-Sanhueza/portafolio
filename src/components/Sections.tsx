@@ -285,7 +285,7 @@ export function Projects() {
         <h3 className="mt-2 max-w-2xl text-2xl font-semibold tracking-tight md:text-3xl">{p.more.title}</h3>
         <p className="mt-3 max-w-2xl text-muted">{p.more.intro}</p>
       </Reveal>
-      <ul className="mt-6 grid gap-6 lg:grid-cols-2">
+      <ul className={`mt-6 grid gap-6 ${p.more.items.length > 1 ? 'lg:grid-cols-2' : 'max-w-3xl'}`}>
         {p.more.items.map((it, i) => (
           <li key={it.key}>
             <Reveal delay={i * 0.1} className="h-full">

@@ -123,14 +123,15 @@ const es = {
     secondary: 'PROYECTO',
     teleton: {
       name: 'Automatización de planificación de atenciones para Teletón',
-      kind: 'RPA con Blue Prism',
+      kind: 'RPA con Blue Prism · Desafío Botathon 2026',
       period: '2026',
       team: 'Equipo de 4',
       summary:
-        'Automaticé la planificación mensual de atenciones de los profesionales, que antes se hacía a mano en planillas.',
+        'Automaticé la planificación mensual de atenciones de los profesionales, que antes se hacía a mano en planillas: si cambiaban las horas de una persona, había que rehacer sus cálculos desde ese mes.',
       bullets: [
-        'El robot lee la dotación desde BUK, la valida y la carga en Supabase.',
-        'Implementé un motor de cálculo de horas y metas, validado con datos reales.',
+        'El robot lee la dotación desde BUK, la normaliza y la valida con las reglas del caso, y la carga de forma trazable en Supabase.',
+        'Implementé el motor de cálculo de horas, atenciones y metas por profesional y mes, validado con datos reales.',
+        'Los parámetros (tiempos, % NAS, calendario) viven en tablas editables, sin tocar código, y cada lote queda registrado y es auditable.',
         'Desarrollé el dashboard en Streamlit (meta de gestión, % FOJA, planificado vs. realizado), con criterios de accesibilidad WCAG AA, pruebas automáticas y CI.',
       ],
       tags: ['Blue Prism', 'RPA', 'BUK', 'Supabase', 'Python', 'Streamlit', 'pytest'],
@@ -155,10 +156,11 @@ const es = {
       period: 'Mar – May 2026',
       team: 'Equipo de 3',
       bullets: [
-        'Arquitectura de microservicios y Scrum en 4 sprints. Frontend en React, Vite y Tailwind CSS.',
-        'Implementé autenticación con correo y Google (OAuth/JWT), mapas y correos automáticos de confirmación.',
+        'Plataforma web responsive de reservas en tiempo real para pymes, con arquitectura de microservicios y Scrum en 4 sprints.',
+        'Desarrollé el frontend (reservas, directorio de negocios y panel de administración) con React, Vite y Tailwind CSS, integrado a los servicios backend.',
+        'Implementé autenticación con correo y Google (OAuth/JWT), mapas de ubicación y correos automáticos de confirmación y cancelación.',
       ],
-      tags: ['React', 'Vite', 'Tailwind CSS', 'Microservicios', 'OAuth / JWT', 'Scrum'],
+      tags: ['React', 'Vite', 'Tailwind CSS', 'Spring Boot', 'PostgreSQL', 'Microservicios', 'OAuth / JWT', 'Docker', 'Scrum'],
       repo: 'Ver repositorio',
       repoMissing: 'Repositorio · TODO enlace',
     },
@@ -204,24 +206,10 @@ const es = {
       demoMissing: 'Demo · TODO enlace',
     },
     more: {
-      label: 'MÁS PROYECTOS',
-      title: 'Desarrollo web y trabajo en equipo',
-      intro: 'Otros proyectos de mi trayectoria. Algunos viven en repositorios privados de organizaciones, por eso no todos tienen enlace.',
+      label: 'OTRO PROYECTO',
+      title: 'Proyecto académico en equipo',
+      intro: 'Un caso de estudio de la carrera, resuelto con un producto mínimo viable funcionando.',
       items: [
-        {
-          key: 'altoke' as const,
-          name: 'Web AlToke',
-          kind: 'Páginas web para pymes · en construcción',
-          summary: 'Sitio y proceso de trabajo para ofrecer páginas web a pequeños negocios, priorizando seguridad y velocidad.',
-          bullets: [
-            'Sitio principal con Astro y Tailwind CSS sobre Cloudflare Pages, con una función que crea pagos de Mercado Pago y pruebas end-to-end con Playwright.',
-            'Controles automáticos en cada cambio (build y Dependabot) y un repositorio de gobernanza con normas de desarrollo seguro, plantillas y generador de cotizaciones.',
-            'Demos para mostrar el servicio: una landing de cafetería ficticia en HTML, CSS y JavaScript sin frameworks, y una prueba de edición de contenido con Pages CMS.',
-          ],
-          tags: ['Astro', 'Tailwind CSS', 'Cloudflare Pages', 'Mercado Pago', 'Playwright', 'GitHub Actions'],
-          repoLabel: '',
-          privateNote: 'Repositorios privados',
-        },
         {
           key: 'retail' as const,
           name: 'RetailMax',
@@ -242,9 +230,9 @@ const es = {
   skills: {
     groups: [
       { id: 'lenguajes', title: 'Lenguajes', items: ['TypeScript', 'JavaScript', 'Python', 'Java'] },
-      { id: 'fullstack', title: 'Frontend / Backend', items: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'Spring Boot', 'APIs REST', 'PWA / Service Workers', 'Astro', 'Streamlit'] },
+      { id: 'fullstack', title: 'Frontend / Backend', items: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'Spring Boot', 'APIs REST', 'PWA / Service Workers', 'Streamlit'] },
       { id: 'datos', title: 'Datos y cloud', items: ['PostgreSQL', 'MySQL', 'SQLite', 'IndexedDB', 'Supabase', 'Docker', 'Render'] },
-      { id: 'herramientas', title: 'Herramientas', items: ['Git y GitHub', 'DBeaver', 'Postman', 'Bruno', 'VS Code', 'Blue Prism (RPA)', 'Vitest', 'pytest', 'Playwright', 'GitHub Actions', 'Scrum y Kanban'] },
+      { id: 'herramientas', title: 'Herramientas', items: ['Git y GitHub', 'DBeaver', 'Postman', 'Bruno', 'VS Code', 'Blue Prism (RPA)', 'Vitest', 'pytest', 'GitHub Actions', 'Scrum y Kanban'] },
     ],
   },
   credentials: {
@@ -363,14 +351,15 @@ const en: Content = {
     secondary: 'PROJECT',
     teleton: {
       name: 'Care scheduling automation for Teletón',
-      kind: 'RPA with Blue Prism',
+      kind: 'RPA with Blue Prism · Botathon 2026 challenge',
       period: '2026',
       team: 'Team of 4',
       summary:
-        'I automated the monthly scheduling of professionals’ appointments, which used to be done by hand in spreadsheets.',
+        'I automated the monthly scheduling of professionals’ appointments, which used to be done by hand in spreadsheets: when one person’s hours changed, their calculations had to be redone from that month.',
       bullets: [
-        'The bot reads the staffing data from BUK, validates it and loads it into Supabase.',
-        'I built a calculation engine for hours and targets, validated with real data.',
+        'The bot reads the staffing data from BUK, normalizes and validates it against the case rules, and loads it traceably into Supabase.',
+        'I implemented the calculation engine for hours, appointments and targets per professional and month, validated with real data.',
+        'Parameters (times, NAS %, calendar) live in editable tables, with no code changes, and every batch is logged and auditable.',
         'I developed the Streamlit dashboard (management target, FOJA %, planned vs. actual), with WCAG AA accessibility criteria, automated tests and CI.',
       ],
       tags: ['Blue Prism', 'RPA', 'BUK', 'Supabase', 'Python', 'Streamlit', 'pytest'],
@@ -395,10 +384,11 @@ const en: Content = {
       period: 'Mar – May 2026',
       team: 'Team of 3',
       bullets: [
-        'Microservices architecture and Scrum across 4 sprints. Frontend in React, Vite and Tailwind CSS.',
-        'Implemented email and Google authentication (OAuth/JWT), maps and automatic confirmation emails.',
+        'Responsive web platform for real-time bookings for small businesses, with a microservices architecture and Scrum across 4 sprints.',
+        'Built the frontend (bookings, business directory and admin panel) with React, Vite and Tailwind CSS, integrated with the backend services.',
+        'Implemented email and Google authentication (OAuth/JWT), location maps and automatic confirmation and cancellation emails.',
       ],
-      tags: ['React', 'Vite', 'Tailwind CSS', 'Microservices', 'OAuth / JWT', 'Scrum'],
+      tags: ['React', 'Vite', 'Tailwind CSS', 'Spring Boot', 'PostgreSQL', 'Microservices', 'OAuth / JWT', 'Docker', 'Scrum'],
       repo: 'View repository',
       repoMissing: 'Repository · TODO link',
     },
@@ -444,24 +434,10 @@ const en: Content = {
       demoMissing: 'Demo · TODO link',
     },
     more: {
-      label: 'MORE PROJECTS',
-      title: 'Web development and teamwork',
-      intro: 'Other projects from my background. Some live in private organization repositories, so not all of them have a link.',
+      label: 'ANOTHER PROJECT',
+      title: 'Academic team project',
+      intro: 'A case study from my degree, solved with a working minimum viable product.',
       items: [
-        {
-          key: 'altoke' as const,
-          name: 'Web AlToke',
-          kind: 'Websites for small businesses · in progress',
-          summary: 'Site and working process to offer websites to small businesses, prioritizing security and speed.',
-          bullets: [
-            'Main site with Astro and Tailwind CSS on Cloudflare Pages, with a function that creates Mercado Pago payments and end-to-end tests with Playwright.',
-            'Automated checks on every change (build and Dependabot) and a governance repository with secure development standards, templates and a quote generator.',
-            'Demos of the service: a fictional café landing page in plain HTML, CSS and JavaScript, and a content-editing trial with Pages CMS.',
-          ],
-          tags: ['Astro', 'Tailwind CSS', 'Cloudflare Pages', 'Mercado Pago', 'Playwright', 'GitHub Actions'],
-          repoLabel: '',
-          privateNote: 'Private repositories',
-        },
         {
           key: 'retail' as const,
           name: 'RetailMax',
@@ -482,9 +458,9 @@ const en: Content = {
   skills: {
     groups: [
       { id: 'lenguajes', title: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java'] },
-      { id: 'fullstack', title: 'Frontend / Backend', items: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'Spring Boot', 'REST APIs', 'PWA / Service Workers', 'Astro', 'Streamlit'] },
+      { id: 'fullstack', title: 'Frontend / Backend', items: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'Spring Boot', 'REST APIs', 'PWA / Service Workers', 'Streamlit'] },
       { id: 'datos', title: 'Data & cloud', items: ['PostgreSQL', 'MySQL', 'SQLite', 'IndexedDB', 'Supabase', 'Docker', 'Render'] },
-      { id: 'herramientas', title: 'Tools', items: ['Git & GitHub', 'DBeaver', 'Postman', 'Bruno', 'VS Code', 'Blue Prism (RPA)', 'Vitest', 'GitHub Actions', 'Scrum & Kanban'] },
+      { id: 'herramientas', title: 'Tools', items: ['Git & GitHub', 'DBeaver', 'Postman', 'Bruno', 'VS Code', 'Blue Prism (RPA)', 'Vitest', 'pytest', 'GitHub Actions', 'Scrum & Kanban'] },
     ],
   },
   credentials: {
