@@ -19,6 +19,7 @@ export const LINKS = {
   inspectRepo: 'https://github.com/Francisca-Sanhueza/hsec-inspect',
   inspectDemo: 'https://hsec-inspect.vercel.app',
   automationRepo: 'https://github.com/Francisca-Sanhueza/hsec-automation',
+  retailmaxRepo: 'https://github.com/Francisca-Sanhueza/retailmax-mvp',
 };
 
 export const SECTION_IDS = [
@@ -130,8 +131,9 @@ const es = {
       bullets: [
         'El robot lee la dotación desde BUK, la valida y la carga en Supabase.',
         'Implementé un motor de cálculo de horas y metas, validado con datos reales.',
+        'Desarrollé el dashboard en Streamlit (meta de gestión, % FOJA, planificado vs. realizado), con criterios de accesibilidad WCAG AA, pruebas automáticas y CI.',
       ],
-      tags: ['Blue Prism', 'RPA', 'BUK', 'Supabase'],
+      tags: ['Blue Prism', 'RPA', 'BUK', 'Supabase', 'Python', 'Streamlit', 'pytest'],
       metricsLabel: 'VALIDADO CON DATOS REALES',
       metrics: [
         { value: 3056, prefix: '', label: 'registros' },
@@ -201,13 +203,48 @@ const es = {
       repoMissing: 'Repositorio · TODO enlace',
       demoMissing: 'Demo · TODO enlace',
     },
+    more: {
+      label: 'MÁS PROYECTOS',
+      title: 'Desarrollo web y trabajo en equipo',
+      intro: 'Otros proyectos de mi trayectoria. Algunos viven en repositorios privados de organizaciones, por eso no todos tienen enlace.',
+      items: [
+        {
+          key: 'altoke' as const,
+          name: 'Web AlToke',
+          kind: 'Páginas web para pymes · en construcción',
+          summary: 'Sitio y proceso de trabajo para ofrecer páginas web a pequeños negocios, priorizando seguridad y velocidad.',
+          bullets: [
+            'Sitio principal con Astro y Tailwind CSS sobre Cloudflare Pages, con una función que crea pagos de Mercado Pago y pruebas end-to-end con Playwright.',
+            'Controles automáticos en cada cambio (build y Dependabot) y un repositorio de gobernanza con normas de desarrollo seguro, plantillas y generador de cotizaciones.',
+            'Demos para mostrar el servicio: una landing de cafetería ficticia en HTML, CSS y JavaScript sin frameworks, y una prueba de edición de contenido con Pages CMS.',
+          ],
+          tags: ['Astro', 'Tailwind CSS', 'Cloudflare Pages', 'Mercado Pago', 'Playwright', 'GitHub Actions'],
+          repoLabel: '',
+          privateNote: 'Repositorios privados',
+        },
+        {
+          key: 'retail' as const,
+          name: 'RetailMax',
+          kind: 'MVP académico · inventario perpetuo · Duoc UC',
+          summary: 'Producto mínimo viable de inventario perpetuo para un caso de estudio, trabajado en equipo de 3.',
+          bullets: [
+            'API REST y base de datos SQLite con Node.js, sin paquetes externos.',
+            'Integraciones con SAP Retail y con el punto de venta simuladas, y datos de ejemplo generados al iniciar.',
+            'Pruebas automáticas de la API.',
+          ],
+          tags: ['Node.js', 'SQLite', 'API REST', 'JavaScript'],
+          repoLabel: 'Ver repositorio',
+          privateNote: '',
+        },
+      ],
+    },
   },
   skills: {
     groups: [
       { id: 'lenguajes', title: 'Lenguajes', items: ['TypeScript', 'JavaScript', 'Python', 'Java'] },
-      { id: 'fullstack', title: 'Frontend / Backend', items: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'Spring Boot', 'APIs REST', 'PWA / Service Workers'] },
+      { id: 'fullstack', title: 'Frontend / Backend', items: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'Spring Boot', 'APIs REST', 'PWA / Service Workers', 'Astro', 'Streamlit'] },
       { id: 'datos', title: 'Datos y cloud', items: ['PostgreSQL', 'MySQL', 'SQLite', 'IndexedDB', 'Supabase', 'Docker', 'Render'] },
-      { id: 'herramientas', title: 'Herramientas', items: ['Git y GitHub', 'DBeaver', 'Postman', 'Bruno', 'VS Code', 'Blue Prism (RPA)', 'Vitest', 'GitHub Actions', 'Scrum y Kanban'] },
+      { id: 'herramientas', title: 'Herramientas', items: ['Git y GitHub', 'DBeaver', 'Postman', 'Bruno', 'VS Code', 'Blue Prism (RPA)', 'Vitest', 'pytest', 'Playwright', 'GitHub Actions', 'Scrum y Kanban'] },
     ],
   },
   credentials: {
@@ -334,8 +371,9 @@ const en: Content = {
       bullets: [
         'The bot reads the staffing data from BUK, validates it and loads it into Supabase.',
         'I built a calculation engine for hours and targets, validated with real data.',
+        'I developed the Streamlit dashboard (management target, FOJA %, planned vs. actual), with WCAG AA accessibility criteria, automated tests and CI.',
       ],
-      tags: ['Blue Prism', 'RPA', 'BUK', 'Supabase'],
+      tags: ['Blue Prism', 'RPA', 'BUK', 'Supabase', 'Python', 'Streamlit', 'pytest'],
       metricsLabel: 'VALIDATED WITH REAL DATA',
       metrics: [
         { value: 3056, prefix: '', label: 'records' },
@@ -405,11 +443,46 @@ const en: Content = {
       repoMissing: 'Repository · TODO link',
       demoMissing: 'Demo · TODO link',
     },
+    more: {
+      label: 'MORE PROJECTS',
+      title: 'Web development and teamwork',
+      intro: 'Other projects from my background. Some live in private organization repositories, so not all of them have a link.',
+      items: [
+        {
+          key: 'altoke' as const,
+          name: 'Web AlToke',
+          kind: 'Websites for small businesses · in progress',
+          summary: 'Site and working process to offer websites to small businesses, prioritizing security and speed.',
+          bullets: [
+            'Main site with Astro and Tailwind CSS on Cloudflare Pages, with a function that creates Mercado Pago payments and end-to-end tests with Playwright.',
+            'Automated checks on every change (build and Dependabot) and a governance repository with secure development standards, templates and a quote generator.',
+            'Demos of the service: a fictional café landing page in plain HTML, CSS and JavaScript, and a content-editing trial with Pages CMS.',
+          ],
+          tags: ['Astro', 'Tailwind CSS', 'Cloudflare Pages', 'Mercado Pago', 'Playwright', 'GitHub Actions'],
+          repoLabel: '',
+          privateNote: 'Private repositories',
+        },
+        {
+          key: 'retail' as const,
+          name: 'RetailMax',
+          kind: 'Academic MVP · perpetual inventory · Duoc UC',
+          summary: 'Minimum viable product for perpetual inventory on a case study, built in a team of 3.',
+          bullets: [
+            'REST API and SQLite database with Node.js, no external packages.',
+            'SAP Retail and point-of-sale integrations simulated, and sample data generated on startup.',
+            'Automated API tests.',
+          ],
+          tags: ['Node.js', 'SQLite', 'REST API', 'JavaScript'],
+          repoLabel: 'View repository',
+          privateNote: '',
+        },
+      ],
+    },
   },
   skills: {
     groups: [
       { id: 'lenguajes', title: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java'] },
-      { id: 'fullstack', title: 'Frontend / Backend', items: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'Spring Boot', 'REST APIs', 'PWA / Service Workers'] },
+      { id: 'fullstack', title: 'Frontend / Backend', items: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'Spring Boot', 'REST APIs', 'PWA / Service Workers', 'Astro', 'Streamlit'] },
       { id: 'datos', title: 'Data & cloud', items: ['PostgreSQL', 'MySQL', 'SQLite', 'IndexedDB', 'Supabase', 'Docker', 'Render'] },
       { id: 'herramientas', title: 'Tools', items: ['Git & GitHub', 'DBeaver', 'Postman', 'Bruno', 'VS Code', 'Blue Prism (RPA)', 'Vitest', 'GitHub Actions', 'Scrum & Kanban'] },
     ],

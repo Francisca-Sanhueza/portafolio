@@ -279,6 +279,41 @@ export function Projects() {
           );
         })}
       </ul>
+
+      <Reveal className="mt-14">
+        <p className="label" style={{ color: 'var(--c-amber)' }}>{p.more.label}</p>
+        <h3 className="mt-2 max-w-2xl text-2xl font-semibold tracking-tight md:text-3xl">{p.more.title}</h3>
+        <p className="mt-3 max-w-2xl text-muted">{p.more.intro}</p>
+      </Reveal>
+      <ul className="mt-6 grid gap-6 lg:grid-cols-2">
+        {p.more.items.map((it, i) => (
+          <li key={it.key}>
+            <Reveal delay={i * 0.1} className="h-full">
+              <Card className="flex h-full flex-col p-6 md:p-7">
+                <span className="label" style={{ color: i === 0 ? 'var(--c-amber)' : 'var(--c-violet)' }}>{it.kind}</span>
+                <h4 className="mt-3 text-2xl font-semibold tracking-tight">{it.name}</h4>
+                <p className="mt-2 text-ink/90">{it.summary}</p>
+                <Bullets items={it.bullets} />
+                <ul className="mt-5 flex flex-wrap gap-2" aria-label="Stack">
+                  {it.tags.map((tag) => (
+                    <li key={tag}>
+                      <Chip>{tag}</Chip>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+                  {it.key === 'retail' && (
+                    <ExtLink href={LINKS.retailmaxRepo} missing="TODO" label={t.ui.external} className="btn">
+                      {it.repoLabel} <span aria-hidden>↗</span>
+                    </ExtLink>
+                  )}
+                  {it.privateNote && <span className="label">{it.privateNote}</span>}
+                </div>
+              </Card>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
