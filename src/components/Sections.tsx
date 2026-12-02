@@ -150,7 +150,7 @@ function Bullets({ items }: { items: string[] }) {
 }
 
 export function Projects() {
-  const { t } = useSettings();
+  const { t, fx } = useSettings();
   const p = t.projects;
   const tl = p.teleton;
   return (
@@ -174,6 +174,22 @@ export function Projects() {
             </p>
             <FlowDiagram steps={tl.flow} ariaLabel={tl.flowAria} />
           </div>
+
+          <figure className="mt-6 overflow-hidden rounded-xl border border-line bg-bg/60">
+            <figcaption className="label border-b border-line px-4 py-3 md:px-6">
+              <span className="text-accent">▸</span> {tl.shot.label}
+            </figcaption>
+            <img
+              src={`${import.meta.env.BASE_URL}img/${fx ? 'teleton-dashboard.gif' : 'teleton-dashboard-poster.webp'}`}
+              alt={tl.shot.alt}
+              width={800}
+              height={570}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+            <p className="px-4 py-3 text-sm text-muted md:px-6">{tl.shot.caption}</p>
+          </figure>
 
           <p className="label mt-8">
             <span className="text-accent">▸</span> {tl.metricsLabel}

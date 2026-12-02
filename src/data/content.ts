@@ -149,6 +149,11 @@ const es = {
         { name: 'MOTOR DE CÁLCULO', sub: 'PROCESAMIENTO', tone: 'mint' as const },
       ],
       flowAria: 'Diagrama del flujo: BUK, validación, Supabase y motor de cálculo.',
+      shot: {
+        label: 'DASHBOARD',
+        alt: 'Dashboard de planificación en Streamlit que recorre cuatro vistas: panel general con meta de gestión y atenciones, comparación entre institutos, horas por tipo y planificado vs. realizado.',
+        caption: 'El dashboard que desarrollé, con datos de muestra ficticios (no son datos de Teletón).',
+      },
     },
     flexibook: {
       name: 'Flexibook',
@@ -377,6 +382,11 @@ const en: Content = {
         { name: 'CALCULATION ENGINE', sub: 'PROCESSING', tone: 'mint' as const },
       ],
       flowAria: 'Flow diagram: BUK, validation, Supabase and calculation engine.',
+      shot: {
+        label: 'DASHBOARD',
+        alt: 'Streamlit planning dashboard cycling through four views: overview with management target and appointments, institute comparison, hours by type, and planned vs. actual.',
+        caption: 'The dashboard I built, shown with fictional sample data (not Teletón data).',
+      },
     },
     flexibook: {
       name: 'Flexibook',
