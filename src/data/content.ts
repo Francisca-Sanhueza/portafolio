@@ -17,7 +17,7 @@ export const LINKS = {
   flexibookRepo: 'https://github.com/Flexi-book/booking-web-app',
   // TODO: publica los repositorios y la demo, y pega aquí los enlaces.
   inspectRepo: 'https://github.com/Francisca-Sanhueza/hsec-inspect',
-  inspectDemo: 'TODO', // pega aquí la URL de Vercel de la PWA
+  inspectDemo: 'https://hsec-inspect.vercel.app',
   automationRepo: 'https://github.com/Francisca-Sanhueza/hsec-automation',
 };
 
