@@ -1,0 +1,328 @@
+@import 'tailwindcss';
+
+/* Variante `pro:` → aplica solo en modo profesional (clase .pro en <html>). */
+@custom-variant pro (&:where(.pro, .pro *));
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-warn: var(--warn);
+}
+
+/* ---------- Paleta: Océano ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #12303a;
+  --surface: #194150;
+  --surface-2: #1f4d5e;
+  --line: #2c6275;
+  --ink: #f0faf8;
+  --muted: #a9c9cb;
+  --accent: #6df0d2; /* menta: flujo / acción */
+  --accent-rgb: 109, 240, 210;
+  --accent-2: #9db4ff;
+  --warn: #f0c77a; /* marcadores TODO */
+  /* Color con significado: origen / validación / almacenamiento / cálculo */
+  --c-blue: #8fb4ff;
+  --c-amber: #f0c77a;
+  --c-violet: #c4a8ff;
+  --c-mint: #6df0d2;
+  --on-accent: #062119;
+  --grid: 255, 255, 255;
+  --grid-a: 0.03;
+}
+
+
+.pro {
+  color-scheme: light;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --surface-2: #f1f3ef;
+  --line: #d8dfda;
+  --ink: #111c1b;
+  --muted: #4b5c59;
+  --accent: #0a7a66;
+  --accent-rgb: 10, 122, 102;
+  --accent-2: #3556b0;
+  --warn: #8a5a00;
+  --c-blue: #2f55b8;
+  --c-amber: #8a5a00;
+  --c-violet: #6a3fc0;
+  --c-mint: #0a7a66;
+  --on-accent: #ffffff;
+  --grid: 0, 40, 36;
+  --grid-a: 0.045;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* Resplandor muy tenue + retícula técnica (solo modo animado). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(var(--accent-rgb), 0.07), transparent 62%),
+    radial-gradient(700px 420px at 100% 18%, color-mix(in srgb, var(--accent-2) 7%, transparent), transparent 62%),
+    linear-gradient(rgba(var(--grid), var(--grid-a)) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(var(--grid), var(--grid-a)) 1px, transparent 1px) 0 0 / 56px 56px;
+}
+.pro body::before {
+  display: none;
+}
+::selection {
+  background: rgba(var(--accent-rgb), 0.3);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Modo profesional: sin animaciones ni transiciones. */
+.pro,
+.pro *,
+.pro *::before,
+.pro *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Componentes ---------- */
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink);
+  }
+  .todo {
+    display: inline-block;
+    color: var(--warn);
+    background: color-mix(in srgb, var(--warn) 11%, transparent);
+    border: 1px dashed color-mix(in srgb, var(--warn) 55%, transparent);
+    border-radius: 6px;
+    padding: 0 0.45em;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    line-height: 1.6;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    padding: 0.8rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: transparent;
+    cursor: pointer;
+    transition:
+      border-color 0.25s,
+      color 0.25s,
+      background 0.25s,
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+  .btn-primary:hover {
+    color: var(--on-accent);
+    box-shadow: 0 8px 28px -10px rgba(var(--accent-rgb), 0.7);
+  }
+  .pro .btn:hover {
+    transform: none;
+  }
+
+  /* Tarjeta con elevación y brillo que sigue al cursor. */
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s,
+      box-shadow 0.35s;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(
+      280px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(var(--accent-rgb), 0.11),
+      transparent 70%
+    );
+  }
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+      box-shadow: 0 18px 44px -22px rgba(var(--accent-rgb), 0.45);
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+  }
+  .pro .card {
+    transform: none !important;
+    box-shadow: none !important;
+    background: transparent;
+    border-radius: 0.5rem;
+  }
+  .pro .card::before {
+    display: none;
+  }
+
+  /* Degradado sutil (solo en el nombre del hero); en modo profesional vuelve a color plano. */
+  .grad-text {
+    background: linear-gradient(100deg, var(--ink) 40%, var(--c-mint) 75%, var(--c-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .pro .grad-text {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--ink);
+  }
+
+  .skip {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+}
+
+/* Pulso de los nodos del diagrama (se desfasa con animation-delay inline). */
+@keyframes node-pulse {
+  0%,
+  22%,
+  100% {
+    stroke: var(--line);
+    fill: var(--surface);
+  }
+  4% {
+    stroke: var(--tone, var(--accent));
+    fill: color-mix(in srgb, var(--tone, var(--accent)) 16%, var(--surface));
+  }
+}
+.flow-node {
+  stroke: var(--line);
+  fill: var(--surface);
+}
+.flow-live .flow-node {
+  animation: node-pulse 8s linear infinite;
+}
+@keyframes ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Impresión (útil para sacar el CV en PDF) ---------- */
+@media print {
+  body::before,
+  header[data-nav],
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
