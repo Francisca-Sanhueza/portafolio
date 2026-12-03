@@ -13,7 +13,7 @@ export function NodeMark({ className = 'size-6' }: { className?: string }) {
   );
 }
 
-export function Nav() {
+export function Nav({ sectionsReady }: { sectionsReady: boolean }) {
   const { t, lang, setLang, pro, togglePro } = useSettings();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
@@ -35,7 +35,7 @@ export function Nav() {
       io.disconnect();
       window.removeEventListener('scroll', onScroll);
     };
-  }, []);
+  }, [sectionsReady]);
 
   useEffect(() => {
     if (!open) return;
