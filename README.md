@@ -25,10 +25,11 @@ Medido el 2 de diciembre de 2026 sobre el sitio publicado (Lighthouse con Chrome
 
 | | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
 |---|---|---|---|---|
-| Móvil | 97 | 100 | 100 | 100 |
+| Móvil | 97–99 | 100 | 100 | 100 |
 | Escritorio | 100 | 100 | 100 | 100 |
 
-- En móvil el rendimiento osciló entre 94 y 97 en dos corridas sin cambiar el código; el tiempo de bloqueo (TBT) fue de unos 220 ms en la primera. Es lo único bajo 100 y queda como mejora pendiente (menos JavaScript en la carga inicial).
+- **Mejora de velocidad en móvil:** las secciones bajo el primer pantallazo se montan con `startTransition`, así React las renderiza en trozos sin bloquear el hilo principal, y el fondo animado no corre mientras la intro lo tapa. En local (5 corridas, mediana) el tiempo de bloqueo (TBT) bajó de ~120 ms a ~10 ms y el primer pintado (FCP) de 1,7 s a 0,75 s. En el sitio publicado, tres corridas dieron 97, 98 y 99 (TBT 100, 80 y 60 ms; antes 94–97 con TBT ~220 ms).
+- En una de esas tres corridas Lighthouse marcó contraste insuficiente en el botón principal: lo midió mientras aparecía con un fundido. axe, medido con la página quieta, no lo marca.
 - **axe-core** (reglas WCAG 2.0, 2.1 y 2.2 nivel A y AA): 0 violaciones en español y en inglés, en modo profesional y en móvil (390 px). Lighthouse y axe solo detectan una parte de los problemas; no reemplazan una prueba con lector de pantalla ni con teclado.
 
 ## Atajos
