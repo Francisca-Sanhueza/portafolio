@@ -38,7 +38,7 @@ const write = (k: string, v: string) => {
 };
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => {
+  const [lang, setLangState] = useState<Lang>(() => {
     const s = read('lang');
     if (s === 'es' || s === 'en') return s;
     return navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'es';
@@ -47,10 +47,21 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const reduced = !!useReducedMotion();
   const t = content[lang];
 
-  const togglePro = useCallback(() => setPro((v) => !v), []);
+  // Las preferencias se guardan solo cuando la persona las elige: abrir la página no escribe nada.
+  const setLang = useCallback((l: Lang) => {
+    setLangState(l);
+    write('lang', l);
+  }, []);
+  const togglePro = useCallback(
+    () =>
+      setPro((v) => {
+        write('pro', v ? '0' : '1');
+        return !v;
+      }),
+    [],
+  );
 
   useEffect(() => {
-    write('lang', lang);
     document.documentElement.lang = lang;
     document.title = t.meta.title;
     document
@@ -63,7 +74,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [lang, t]);
 
   useEffect(() => {
-    write('pro', pro ? '1' : '0');
     document.documentElement.classList.toggle('pro', pro);
   }, [pro]);
 
@@ -81,7 +91,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Ctx>(
     () => ({ lang, setLang, t, pro, togglePro, fx: !pro && !reduced }),
-    [lang, t, pro, togglePro, reduced],
+    [lang, setLang, t, pro, togglePro, reduced],
   );
   return <SettingsCtx.Provider value={value}>{children}</SettingsCtx.Provider>;
 }
