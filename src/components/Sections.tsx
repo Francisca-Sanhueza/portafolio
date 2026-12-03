@@ -483,6 +483,7 @@ export function Footer() {
       <a href="#inicio" className="no-print hover:text-accent">
         ↑ {t.ui.backToTop}
       </a>
+      <p className="w-full max-w-3xl font-sans text-xs normal-case leading-relaxed tracking-normal">{t.ui.privacy}</p>
     </footer>
   );
 }

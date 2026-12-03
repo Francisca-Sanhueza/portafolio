@@ -54,6 +54,8 @@ const es = {
     scroll: 'SCROLL',
     brand: 'F. SANHUEZA',
     footer: 'Diseñado como un pipeline.',
+    privacy:
+      'Privacidad: este sitio no usa cookies, analítica ni formularios, y no recoge datos personales. El idioma y el modo que elijas se guardan solo en tu navegador. El hosting (Vercel) puede registrar datos técnicos de acceso, como la IP, por seguridad.',
     external: 'se abre en una pestaña nueva',
   },
   sections: {
@@ -288,6 +290,8 @@ const en: Content = {
     scroll: 'SCROLL',
     brand: 'F. SANHUEZA',
     footer: 'Designed like a pipeline.',
+    privacy:
+      'Privacy: this site uses no cookies, analytics or forms, and collects no personal data. Your language and mode choices are stored only in your browser. The host (Vercel) may log technical access data, such as IP addresses, for security.',
     external: 'opens in a new tab',
   },
   sections: {
